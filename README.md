@@ -117,6 +117,17 @@ python3 -m unittest discover -s tests -v
 - [ ] 动画导出（GIF）
 - [ ] 画廊页 + GitHub Pages
 
+## 作为 AI Skill 使用
+
+`skills/artgen/SKILL.md` 是一份 Agent Skill 说明：AI 读到后会知道什么时候调用 artgen、怎么选生成器和参数。
+装进支持 `SKILL.md` 的技能目录即可，比如：
+
+```bash
+cp -r skills/artgen ~/.claude/skills/artgen
+```
+
+之后对 AI 说「用算法给我画一张流场海报」，它就会调用 artgen 出图。
+
 ## 贡献
 
 欢迎提 issue 或 PR 加新生成器：在 `artgen/generators/` 里新建模块，实现
