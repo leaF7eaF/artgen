@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke — flow
+        run: python -m artgen flow --seed 1 --count 50 --steps 20 -o /tmp/flow.svg
+
+      - name: CLI smoke — lsys
+        run: python -m artgen lsys --rule "X=F+[[X]-X]-F[-FX]+X" --rule "F=FF" --gen 3 -o /tmp/lsys.svg
+
+      - name: CLI smoke — julia
+        run: python -m artgen julia --size 64 --iters 20 -o /tmp/julia.png
+
+      - name: CLI smoke — attractor
+        run: python -m artgen attractor --size 64 --points 5000 -o /tmp/attractor.png
+
+      - name: CLI smoke — truchet
+        run: python -m artgen truchet --grid 4 --size 200 -o /tmp/truchet.svg

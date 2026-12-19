@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artgen"
+version = "0.2.0"
+description = "Algorithms as paintbrushes — 算法生成 SVG/PNG 海报的零依赖 CLI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "leaF7eaF" }]
+keywords = ["generative-art", "algorithm", "cli", "svg", "l-system", "fractal"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+artgen = "artgen.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["artgen*"]
